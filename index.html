@@ -10,7 +10,7 @@ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(k[0]),'P
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:300000},base,{name:'AES-GCM',length:256},false,['decrypt']);let t;
 try{t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28))}catch{m.textContent='Ключ в ссылке не подошёл. Попроси прислать её ещё раз целиком.';return}
 const n=new DataView(t).getUint32(0,true),d=JSON.parse(new TextDecoder().decode(t.slice(4,4+n))),u={};
-for(const i in d.mp){const[a,l]=d.mp[i];u[i]=URL.createObjectURL(new Blob([t.slice(4+n+a,4+n+a+l)],{type:'image/webp'}))}
+for(const i in d.mp){const[a,l]=d.mp[i];u[i]=URL.createObjectURL(new Blob([t.slice(4+n+a,4+n+a+l)],{type:i.endsWith('m4a')?'audio/mp4':'image/webp'}))}
 const html=d.h.replace(/@@([a-z0-9.-]+)@@/g,(_,i)=>u[i]).replace('<title>','<meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><title>');
 document.open();document.write(html);document.close()}
 catch{m.textContent='Не загрузилось. Проверь интернет и обнови страницу.'}})();
